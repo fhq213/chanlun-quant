@@ -1,0 +1,110 @@
+{
+  "mode": "paper",
+  "initial_cash": 10000.0,
+  "loop_seconds": 20,
+  "log_level": "INFO",
+  "chanlun": {
+    "api": "http://127.0.0.1:8765",
+    "pushed": "yes",
+    "poll_seconds": 15,
+    "signal_max_age_seconds": 86400,
+    "request_timeout": 8.0,
+    "skip_history_on_start": false
+  },
+  "universe": {
+    "symbols": [
+      "BABABUSDT"
+    ],
+    "intervals": [
+      "15m"
+    ],
+    "exclude_symbols": [],
+    "max_symbols": 2
+  },
+  "signals": {
+    "entry_kinds": [
+      "zone_bot",
+      "buy3",
+      "seg_buy1"
+    ],
+    "exit_kinds": [
+      "zone_top",
+      "sell3"
+    ],
+    "cancel_kinds": [
+      "zone_cnl_bot",
+      "zone_cnl_top"
+    ],
+    "require_pushed": true,
+    "cooldown_seconds": 0,
+    "max_entries_per_day": 1,
+    "min_bar_age_seconds": 0
+  },
+  "risk": {
+    "risk_per_trade_pct": 0.5,
+    "max_position_pct": 20.0,
+    "max_gross_exposure_pct": 60.0,
+    "max_positions": 2,
+    "daily_loss_limit_pct": 5.0,
+    "atr_period": 14,
+    "atr_stop_mult": 1.5,
+    "take_profit_rr": 2.0,
+    "trailing": "none",
+    "max_hold_hours": {
+      "15m": 48,
+      "30m": 72,
+      "1h": 96,
+      "4h": 168
+    },
+    "min_order_quote": 10.0,
+    "kill_switch_file": "state-smoke/KILL"
+  },
+  "execution": {
+    "fee_rate": 0.001,
+    "slippage_bps": 2.0,
+    "testnet_key_env": "CQT_TESTNET_KEY",
+    "testnet_secret_env": "CQT_TESTNET_SECRET",
+    "testnet_base": "https://testnet.binance.vision",
+    "live_key_env": "CQT_LIVE_KEY",
+    "live_secret_env": "CQT_LIVE_SECRET",
+    "live_base": "https://api.binance.com",
+    "live_enabled": false,
+    "live_ack_file": "state-smoke/LIVE_ACK",
+    "recv_window_ms": 5000,
+    "request_timeout": 10.0,
+    "max_orders_per_minute": 10
+  },
+  "notify": {
+    "enabled": false,
+    "queue_dir": "/opt/chanlun-bridge/notify",
+    "sound": false,
+    "open_url_base": ""
+  },
+  "backtest": {
+    "signals_db": "/opt/chanlun/data/monitor.db",
+    "start": "",
+    "end": "",
+    "fee_rate": 0.001,
+    "slippage_bps": 2.0,
+    "initial_cash": 10000.0,
+    "param_sweep": true,
+    "rr_grid": [
+      1.5,
+      2.0,
+      3.0
+    ],
+    "atr_mult_grid": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "protect_grid": [
+      "none",
+      "be",
+      "trail"
+    ],
+    "report_path": "reports/backtest.md"
+  },
+  "state_dir": "state-smoke",
+  "data_dir": "data"
+}

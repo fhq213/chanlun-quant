@@ -1,0 +1,2 @@
+# chanlun-quant 可选依赖（K线快照 PNG 渲染）
+pillow>=10

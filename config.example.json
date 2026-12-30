@@ -1,0 +1,191 @@
+{
+  "mode": "paper",
+  "initial_cash": 10000.0,
+  "loop_seconds": 20,
+  "log_level": "INFO",
+  "chanlun": {
+    "api": "http://127.0.0.1:8765",
+    "pushed": "yes",
+    "poll_seconds": 15,
+    "signal_max_age_seconds": 900,
+    "request_timeout": 8.0,
+    "skip_history_on_start": true
+  },
+  "universe": {
+    "symbols": [],
+    "intervals": [
+      "1m",
+      "3m",
+      "5m",
+      "15m",
+      "30m",
+      "1h",
+      "2h",
+      "4h",
+      "6h",
+      "1d"
+    ],
+    "exclude_symbols": [],
+    "max_symbols": 40
+  },
+  "signals": {
+    "entry_kinds": [
+      "seg_buy1",
+      "seg_buy2",
+      "seg_buy3"
+    ],
+    "exit_kinds": [
+      "seg_sell1",
+      "seg_sell2",
+      "seg_sell3"
+    ],
+    "cancel_kinds": [],
+    "require_pushed": true,
+    "cooldown_seconds": 1800,
+    "max_entries_per_day": 10,
+    "min_bar_age_seconds": 0,
+    "ignored_kinds": [
+      "seg_cons_buy",
+      "seg_cons_sell",
+      "seg_top",
+      "seg_bot"
+    ]
+  },
+  "risk": {
+    "risk_per_trade_pct": 0.5,
+    "max_position_pct": 20.0,
+    "max_gross_exposure_pct": 60.0,
+    "max_positions": 5,
+    "daily_loss_limit_pct": 2.0,
+    "atr_period": 14,
+    "atr_stop_mult": 2.5,
+    "take_profit_rr": 2.0,
+    "trailing": "stage075",
+    "be_buffer_bps": 1.0,
+    "max_hold_hours": {
+      "15m": 48,
+      "30m": 72,
+      "1h": 96,
+      "4h": 168
+    },
+    "min_order_quote": 10.0,
+    "kill_switch_file": "state/KILL",
+    "risk_buffer_pct": 2.0,
+    "max_same_direction": 3,
+    "kind_weights": {
+      "seg_buy1": 0.75,
+      "seg_buy2": 1.0,
+      "seg_buy3": 0.5,
+      "seg_sell1": 0.75,
+      "seg_sell2": 1.0,
+      "seg_sell3": 0.5
+    },
+    "default_kind_weight": 0.5,
+    "max_total_risk_pct": 2.5,
+    "max_position_weight": 2.0,
+    "add_scale": 0.5,
+    "max_adds": 2,
+    "add_min_r": 0.5,
+    "add_max_r": 1.5,
+    "add_min_interval_seconds": 300,
+    "opposite_reduce_max_pct": 0.5,
+    "allow_flip": false,
+    "scale_out": [
+      {
+        "at_r": 1.0,
+        "reduce_frac": 0.25
+      },
+      {
+        "at_r": 1.5,
+        "reduce_frac": 0.25
+      }
+    ]
+  },
+  "execution": {
+    "fee_rate": 0.001,
+    "slippage_bps": 2.0,
+    "testnet_key_env": "CQT_TESTNET_KEY",
+    "testnet_secret_env": "CQT_TESTNET_SECRET",
+    "testnet_base": "https://testnet.binance.vision",
+    "live_key_env": "CQT_LIVE_KEY",
+    "live_secret_env": "CQT_LIVE_SECRET",
+    "live_base": "https://api.binance.com",
+    "live_enabled": false,
+    "live_ack_file": "state/LIVE_ACK",
+    "recv_window_ms": 5000,
+    "request_timeout": 10.0,
+    "max_orders_per_minute": 10
+  },
+  "notify": {
+    "enabled": true,
+    "queue_dir": "/opt/chanlun-bridge/notify",
+    "sound": true,
+    "open_url_base": ""
+  },
+  "backtest": {
+    "signals_db": "/opt/chanlun/data/monitor.db",
+    "start": "",
+    "end": "",
+    "fee_rate": 0.001,
+    "slippage_bps": 2.0,
+    "initial_cash": 10000.0,
+    "param_sweep": true,
+    "rr_grid": [
+      1.5,
+      2.0,
+      3.0
+    ],
+    "atr_mult_grid": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "protect_grid": [
+      "none",
+      "be",
+      "trail"
+    ],
+    "report_path": "reports/backtest.md"
+  },
+  "snapshots": {
+    "enabled": true,
+    "dir": "reports/trades",
+    "pre_bars": 90,
+    "post_bars": 90,
+    "gallery_limit": 200
+  },
+  "tentative": {
+    "enabled": true,
+    "confirm_bars": 0,
+    "break_tol_pct": 0.0,
+    "min_break_pct": 0.1,
+    "require_above_signal_high": false,
+    "max_age_bars": 8,
+    "skip_direction_conflict": true,
+    "require_fractal": true,
+    "fractal_max_age_bars": 4,
+    "fractal_price_tol_pct": 0.3,
+    "exit_on_void": true,
+    "require_monitor_fx": true
+  },
+  "market_type": "spot",
+  "futures": {
+    "leverage": 3,
+    "fee_rate": 0.0005,
+    "testnet_base": "https://testnet.binancefuture.com",
+    "testnet_key_env": "CQT_FUTURES_TESTNET_KEY",
+    "testnet_secret_env": "CQT_FUTURES_TESTNET_SECRET",
+    "live_base": "https://fapi.binance.com",
+    "live_key_env": "CQT_FUTURES_LIVE_KEY",
+    "live_secret_env": "CQT_FUTURES_LIVE_SECRET"
+  },
+  "segpoints": {
+    "enabled": true,
+    "poll_seconds": 60,
+    "symbols_per_cycle": 3,
+    "max_age_seconds": 1800,
+    "allow_provisional": false,
+    "allow_broken": false,
+    "require_t_rep": true
+  }
+}

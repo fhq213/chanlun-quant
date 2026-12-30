@@ -1,0 +1,4 @@
+# id: any unique id; name: must equal "name" in package.json.
+- insert:
+    - id: local-quant-gallery
+      name: local-quant-gallery

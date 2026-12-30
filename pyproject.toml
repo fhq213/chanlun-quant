@@ -1,0 +1,12 @@
+[project]
+name = "chanlun-quant"
+version = "0.1.0"
+description = "缠论买卖点信号驱动的 Binance 自动交易系统（现货/合约、paper/testnet/live）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+snapshot = ["pillow>=10"]
+dev = ["pytest>=7.0"]

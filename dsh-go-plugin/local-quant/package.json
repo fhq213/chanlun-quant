@@ -1,0 +1,32 @@
+{
+  "name": "local-quant",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "量化交易",
+      "en": "Quant"
+    },
+    "icon": "chart",
+    "wants": [],
+    "contributes": {
+      "composer.strip": [
+        {
+          "id": "equity",
+          "icon": "chart"
+        }
+      ]
+    }
+  }
+}

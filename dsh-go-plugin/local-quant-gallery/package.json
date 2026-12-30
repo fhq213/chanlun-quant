@@ -1,0 +1,40 @@
+{
+  "name": "local-quant-gallery",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "交易图谱", "en": "Trade Gallery" },
+    "icon": "image",
+    "wants": [],
+    "assets": "assets",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "history",
+          "label": { "zh": "历史", "en": "History" },
+          "icon": "image",
+          "effect": { "type": "open", "page": "panel:qhistory" }
+        }
+      ],
+      "panels": [
+        {
+          "id": "qhistory",
+          "title": "交易图谱",
+          "icon": "image",
+          "placement": ["session.tab", "features"]
+        }
+      ]
+    }
+  }
+}
